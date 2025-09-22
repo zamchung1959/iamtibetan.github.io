@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Since March 10, 1959 — iamtibetan</title>
+<style>
+  :root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; color:#0b0b0b}
+  html,body{height:100%;margin:0}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;}
+  h1{font-size:clamp(18px,4vw,28px);margin:0 0 12px;opacity:0.9}
+  .count{font-weight:700;font-size:clamp(24px,6vw,48px);line-height:1.3;margin:0}
+  .sub{margin-top:12px;font-size:clamp(12px,2.5vw,16px);max-width:720px;color:#222}
+  .muted{opacity:0.7;margin-top:14px;font-size:13px}
+  button{margin-top:18px;padding:10px 14px;border-radius:8px;border:0;background:#111;color:#fff;font-weight:600;cursor:pointer}
+  a{color:inherit;text-decoration:underline}
+</style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="title">
+    <h1 id="title">Since March 10, 1959</h1>
+    <div id="count" class="count" aria-live="polite">—</div>
+    <div class="sub">
+      Remembering Tibetan stories, resilience and community.<br>
+      <a href="https://instagram.com/iamtibetan" target="_blank">@iamtibetan on Instagram</a>
+    </div>
+    <div class="muted">Click <button id="whyBtn">Why this date?</button></div>
+    <div id="why" style="display:none;margin-top:12px;max-width:720px;text-align:left;">
+      <p><strong>Why March 10?</strong> March 10 is widely observed as Tibetan Uprising Day. This site is a simple commemoration—linking to stories and memories shared on our Instagram.</p>
+      <p><a href="https://instagram.com/iamtibetan" target="_blank">See stories on Instagram</a></p>
+    </div>
+  </div>
+
+<script>
+const TARGET_DATE = new Date(1959, 2, 10); // March 10, 1959 (month 2 = March)
+
+function calculateDifference(from, to) {
+  let years = to.getFullYear() - from.getFullYear();
+  let months = to.getMonth() - from.getMonth();
+  let days = to.getDate() - from.getDate();
+
+  if (days < 0) {
+    months -= 1;
+    let prevMonth = new Date(to.getFullYear(), to.getMonth(), 0).getDate();
+    days += prevMonth;
+  }
+
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  return { years, months, days };
+}
+
+function update() {
+  const now = new Date();
+  const diff = calculateDifference(TARGET_DATE, now);
+  document.getElementById("count").textContent =
+    diff.years + " years, " + diff.months + " months, " + diff.days + " days";
+}
+
+update();
+setInterval(update, 1000 * 60 * 60); // update hourly
+</script>
+</body>
+</html>
